@@ -65,9 +65,35 @@ RADAR runs next to your inbox and turns a wall of email into a short, ordered li
 </tr>
 </table>
 
-<picture>
-  <img src="docs/images/readme/screens-light.png" alt="RADAR screens: Today, Smart Inbox, email detail, Calendar and Assistant" width="100%">
-</picture>
+<table>
+<tr>
+<td align="center" valign="top" width="20%">
+<img src="docs/images/readme/screen-today.png" alt="RADAR Today screen" width="100%"><br>
+<b>Today</b><br>
+<sub>Deadlines, interviews and approvals</sub>
+</td>
+<td align="center" valign="top" width="20%">
+<img src="docs/images/readme/screen-inbox.png" alt="RADAR Smart Inbox screen" width="100%"><br>
+<b>Smart Inbox</b><br>
+<sub>Priorities, labels and bulk actions</sub>
+</td>
+<td align="center" valign="top" width="20%">
+<img src="docs/images/readme/screen-email.png" alt="RADAR Email detail screen" width="100%"><br>
+<b>Email detail</b><br>
+<sub>Summary with quoted evidence</sub>
+</td>
+<td align="center" valign="top" width="20%">
+<img src="docs/images/readme/screen-calendar.png" alt="RADAR Calendar screen" width="100%"><br>
+<b>Calendar</b><br>
+<sub>Events and deadlines by month</sub>
+</td>
+<td align="center" valign="top" width="20%">
+<img src="docs/images/readme/screen-assistant.png" alt="RADAR Assistant screen" width="100%"><br>
+<b>Assistant</b><br>
+<sub>Proposals you approve first</sub>
+</td>
+</tr>
+</table>
 
 <p align="center"><sub>Real extension UI with fictional demo data, shown in light mode. RADAR also has a dark theme.</sub></p>
 
