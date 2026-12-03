@@ -42,7 +42,6 @@ It sorts your mail, pulls out deadlines and tasks, tracks job applications, and 
 <td width="400" valign="top">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/walkthrough-dark.gif">
   <img src="docs/images/readme/walkthrough-light.gif" alt="RADAR side panel walkthrough: Today, Inbox, email detail, Tasks, Calendar and the Assistant" width="380">
 </picture>
 
@@ -67,11 +66,10 @@ RADAR runs next to your inbox and turns a wall of email into a short, ordered li
 </table>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/screens-dark.png">
   <img src="docs/images/readme/screens-light.png" alt="RADAR screens: Today, Smart Inbox, email detail, Calendar and Assistant" width="100%">
 </picture>
 
-<p align="center"><sub>Real extension UI with fictional demo data. Images follow your GitHub theme: switch between light and dark to see both.</sub></p>
+<p align="center"><sub>Real extension UI with fictional demo data, shown in light mode. RADAR also has a dark theme.</sub></p>
 
 ---
 
