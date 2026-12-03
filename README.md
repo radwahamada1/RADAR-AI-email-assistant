@@ -14,7 +14,7 @@ It sorts your mail, pulls out deadlines and tasks, tracks job applications, and 
 
 [![Live demo](https://img.shields.io/badge/Live_demo-radar--email--assistant.vercel.app-16c79a?style=for-the-badge&logo=vercel&logoColor=white)](https://radar-email-assistant.vercel.app)
 &nbsp;
-[![Install on Windows](https://img.shields.io/badge/Install-one_command-0b1b2b?style=for-the-badge&logo=windows&logoColor=white)](#-install-on-windows-one-command)
+[![Install on Windows](https://img.shields.io/badge/Install-one_command-0b1b2b?style=for-the-badge&logo=windows&logoColor=white)](#install-on-windows-one-command)
 
 ![Chrome MV3](https://img.shields.io/badge/Chrome-MV3_side_panel-4285F4?logo=googlechrome&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
@@ -25,17 +25,17 @@ It sorts your mail, pulls out deadlines and tasks, tracks job applications, and 
 ![Tailwind](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)
 
 [Live demo](https://radar-email-assistant.vercel.app) ·
-[Features](#-features) ·
-[How it works](#-how-it-works) ·
-[Install](#-install-on-windows-one-command) ·
-[Privacy](#-privacy-and-safety) ·
-[Docs](#-documentation)
+[Features](#features) ·
+[How it works](#how-it-works) ·
+[Install](#install-on-windows-one-command) ·
+[Privacy](#privacy-and-safety) ·
+[Docs](#documentation)
 
 </div>
 
 ---
 
-## ✨ See it in action
+## See it in action
 
 <table>
 <tr>
@@ -53,12 +53,12 @@ It sorts your mail, pulls out deadlines and tasks, tracks job applications, and 
 
 RADAR runs next to your inbox and turns a wall of email into a short, ordered list of what actually needs you.
 
-- 🎯 **Today:** deadlines with honest countdowns, interviews and anything waiting for your approval
-- 📥 **Smart Inbox:** every email classified and scored, with the reasons shown
-- 🧾 **Summaries with proof:** every AI fact quotes the email it came from
-- ✅ **Tasks and 📅 Calendar:** pulled out of your mail automatically
-- 💼 **Job tracker:** applications, interviews and rejections, no spreadsheet
-- 🤖 **Assistant:** drafts replies and events, and nothing happens until you approve
+- **Today:** deadlines with honest countdowns, interviews and anything waiting for your approval
+- **Smart Inbox:** every email classified and scored, with the reasons shown
+- **Summaries with proof:** every AI fact quotes the email it came from
+- **Tasks and Calendar:** pulled out of your mail automatically
+- **Job tracker:** applications, interviews and rejections, no spreadsheet
+- **Assistant:** drafts replies and events, and nothing happens until you approve
 
 > **Try it without installing anything:** the [live demo](https://radar-email-assistant.vercel.app) runs the real side panel with made-up sample data.
 
@@ -75,35 +75,35 @@ RADAR runs next to your inbox and turns a wall of email into a short, ordered li
 
 ---
 
-## 🚀 Features
+## Features
 
-| | Feature | What you get |
-|:--:|---|---|
-| 🎯 | **Today** | Deadlines with honest countdowns ("next week" stays vague instead of inventing a date), upcoming interviews, important mail and pending approvals |
-| 📥 | **Smart Inbox** | 11 labels (business, customer support, events, finance, job application, newsletters, personal, promotions, reminders, security, travel), a priority score with reasons, filters and bulk actions |
-| 🧾 | **Email detail** | AI summary whose facts quote the email as evidence, extracted tasks, "why this priority", and label corrections RADAR learns from |
-| ✅ | **Tasks** | Found in your mail (with or without AI), each with a category, due date and confidence. Confident ones are confirmed, the rest are suggested for you to keep or dismiss |
-| 📅 | **Calendar** | Month and week views of events and deadlines, with an optional copy to Google Calendar after approval |
-| 💼 | **Job tracker** | Applications tracked automatically from confirmation, interview and rejection emails |
-| 🤖 | **Assistant** | Ask about your mail in plain words. It can prepare a Gmail draft, a calendar event or an archive suggestion, shown in full before you approve |
-| 🔔 | **Notifications** | Desktop reminders for deadlines and interviews in the next 24 hours, a notification center and a toolbar badge |
-| 🧹 | **Inbox cleanup** *(opt-in)* | Suggests archiving old low-priority mail as one approval request, with history and undo. Moves to Trash only, never deletes |
-| 🌗 | **Light and dark** | Gmail-inspired themes that follow your preference |
+| Feature | What you get |
+|---|---|
+| **Today** | Deadlines with honest countdowns ("next week" stays vague instead of inventing a date), upcoming interviews, important mail and pending approvals |
+| **Smart Inbox** | 11 labels (business, customer support, events, finance, job application, newsletters, personal, promotions, reminders, security, travel), a priority score with reasons, filters and bulk actions |
+| **Email detail** | AI summary whose facts quote the email as evidence, extracted tasks, "why this priority", and label corrections RADAR learns from |
+| **Tasks** | Found in your mail (with or without AI), each with a category, due date and confidence. Confident ones are confirmed, the rest are suggested for you to keep or dismiss |
+| **Calendar** | Month and week views of events and deadlines, with an optional copy to Google Calendar after approval |
+| **Job tracker** | Applications tracked automatically from confirmation, interview and rejection emails |
+| **Assistant** | Ask about your mail in plain words. It can prepare a Gmail draft, a calendar event or an archive suggestion, shown in full before you approve |
+| **Notifications** | Desktop reminders for deadlines and interviews in the next 24 hours, a notification center and a toolbar badge |
+| **Inbox cleanup** *(opt-in)* | Suggests archiving old low-priority mail as one approval request, with history and undo. Moves to Trash only, never deletes |
+| **Light and dark** | Gmail-inspired themes that follow your preference |
 
 ---
 
-## 🧭 How it works
+## How it works
 
 ```mermaid
 flowchart LR
-    subgraph Chrome["🧩 Chrome extension (MV3)"]
+    subgraph Chrome["Chrome extension (MV3)"]
         SP["Side panel<br/>React 19 UI"] -->|typed, validated messages| SW["Service worker<br/>the only part that talks to the backend"]
     end
-    SW -->|"allowlisted API calls"| API["⚡ FastAPI backend"]
-    API --> DB[("🐘 PostgreSQL")]
-    WK["⚙️ Worker<br/>sync · classify · extract · remind"] --> DB
-    WK <-->|"OAuth, read and approved writes"| G["📧 Gmail and Google Calendar"]
-    WK -->|"actionable mail only"| LLM["🧠 LLM<br/>Claude or Groq"]
+    SW -->|"allowlisted API calls"| API["FastAPI backend"]
+    API --> DB[("PostgreSQL")]
+    WK["Worker<br/>sync · classify · extract · remind"] --> DB
+    WK <-->|"OAuth, read and approved writes"| G["Gmail and Google Calendar"]
+    WK -->|"actionable mail only"| LLM["LLM<br/>Claude or Groq"]
     API -->|"approved actions only"| G
 ```
 
@@ -114,22 +114,22 @@ flowchart LR
 
 ---
 
-## 🔒 Privacy and safety
+## Privacy and safety
 
 | | |
 |---|---|
-| 📭 **Email bodies are not stored** | Only metadata and a short Gmail snippet for previews |
-| 🔐 **Tokens are encrypted** | Google tokens never reach the extension; the backend exchanges the sign-in code and encrypts them at rest |
-| 🚫 **Bulk mail never goes to the AI** | Newsletters and promotions are handled by the classifier alone |
-| 🎚️ **AI is optional** | Switch it off and classification and rule-based extraction keep working |
-| ✋ **Nothing is sent for you** | Drafts are saved as drafts, never sent. Every write waits for your approval |
-| 🧱 **Minimal permissions** | `sidePanel`, `storage`, `identity`, `alarms`, `notifications` and one backend host. No content scripts, no `<all_urls>`, no access to Gmail pages |
+| **Email bodies are not stored** | Only metadata and a short Gmail snippet for previews |
+| **Tokens are encrypted** | Google tokens never reach the extension; the backend exchanges the sign-in code and encrypts them at rest |
+| **Bulk mail never goes to the AI** | Newsletters and promotions are handled by the classifier alone |
+| **AI is optional** | Switch it off and classification and rule-based extraction keep working |
+| **Nothing is sent for you** | Drafts are saved as drafts, never sent. Every write waits for your approval |
+| **Minimal permissions** | `sidePanel`, `storage`, `identity`, `alarms`, `notifications` and one backend host. No content scripts, no `<all_urls>`, no access to Gmail pages |
 
 Details: [docs/SECURITY.md](docs/SECURITY.md)
 
 ---
 
-## 🪟 Install on Windows (one command)
+## Install on Windows (one command)
 
 **You need:** Windows 10 or 11, [Git](https://git-scm.com/download/win) and Chrome 116+. Nothing else: the installer downloads its own Python, Node.js and PostgreSQL into the RADAR folder. No Docker, no admin installers.
 
@@ -148,7 +148,7 @@ cd RADAR
 3. Click the RADAR icon in the toolbar, then **Connect Gmail**.
 
 <details>
-<summary><b>🔑 Google sign-in options</b></summary>
+<summary><b>Google sign-in options</b></summary>
 
 <br>
 
@@ -163,7 +163,7 @@ Every development build has this same extension ID, so the redirect URI never ch
 </details>
 
 <details>
-<summary><b>⌨️ Everyday commands</b></summary>
+<summary><b>⌨Everyday commands</b></summary>
 
 <br>
 
@@ -181,7 +181,7 @@ Every development build has this same extension ID, so the redirect URI never ch
 </details>
 
 <details>
-<summary><b>⚠️ Good to know</b></summary>
+<summary><b>Good to know</b></summary>
 
 <br>
 
@@ -194,7 +194,7 @@ Every development build has this same extension ID, so the redirect URI never ch
 
 ---
 
-## 🧠 AI providers
+## AI providers
 
 AI is optional. Without a key, classification, priority and rule-based extraction still work.
 
@@ -207,7 +207,7 @@ Set it with `radar set-ai-key`. Model output is validated against a schema, and 
 
 ---
 
-## 🛠️ For developers
+## For developers
 
 <details>
 <summary><b>Build and load the extension manually</b></summary>
@@ -288,7 +288,7 @@ RADAR-AI-email-assistant/
 
 ---
 
-## 🧰 Tech stack
+## Tech stack
 
 | Layer | Technology |
 |---|---|
@@ -302,20 +302,20 @@ RADAR-AI-email-assistant/
 
 ---
 
-## 📊 Project status
+## Project status
 
 | | |
 |---|---|
-| ✅ **Working** | Gmail sync, classification, priority, tasks, calendar, job tracker, assistant with approvals, notifications, inbox cleanup, Windows installer |
-| ✅ **Tested** | 201 backend tests and 122 extension unit tests passing (December 2026), plus e2e tests in real Chromium |
-| 🧪 **Honest limits** | The classifier is trained on synthetic data; sync is polled every 5 minutes (no Gmail push yet); assistant replies are not streamed |
-| 🛣️ **Next** | Google app verification, a real labelled evaluation set, Gmail push notifications, Chrome Web Store release |
+| **Working** | Gmail sync, classification, priority, tasks, calendar, job tracker, assistant with approvals, notifications, inbox cleanup, Windows installer |
+| **Tested** | 201 backend tests and 122 extension unit tests passing (December 2026), plus e2e tests in real Chromium |
+| **Honest limits** | The classifier is trained on synthetic data; sync is polled every 5 minutes (no Gmail push yet); assistant replies are not streamed |
+| **Next** | Google app verification, a real labelled evaluation set, Gmail push notifications, Chrome Web Store release |
 
 Full details: [PROJECT_STATUS.md](PROJECT_STATUS.md) · [CHANGELOG.md](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md)
 
 ---
 
-## 📚 Documentation
+## Documentation
 
 | Topic | Documents |
 |---|---|
@@ -329,11 +329,11 @@ Full details: [PROJECT_STATUS.md](PROJECT_STATUS.md) · [CHANGELOG.md](CHANGELOG
 
 <div align="center">
 
-### 🌐 [Try the live demo →](https://radar-email-assistant.vercel.app)
+### [Try the live demo →](https://radar-email-assistant.vercel.app)
 
 <br>
 
-**Thank you, feel free to follow me on [LinkedIn](https://www.linkedin.com/in/radwa-hamada-197755248/)** 💚
+**Thank you, feel free to follow me on [LinkedIn](https://www.linkedin.com/in/radwa-hamada-197755248/)** 
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Radwa_Hamada-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/radwa-hamada-197755248/)
 &nbsp;
