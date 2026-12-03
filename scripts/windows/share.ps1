@@ -29,7 +29,7 @@ $lines = @(
     "RADAR_GOOGLE_CLIENT_ID=$($cfg['RADAR_GOOGLE_CLIENT_ID'])",
     "RADAR_GOOGLE_CLIENT_SECRET=$($cfg['RADAR_GOOGLE_CLIENT_SECRET'])"
 )
-$aiNote = 'not included (your friend can add their own later with "radar set-ai-key")'
+$aiNote = 'not included (each user can add their own later with "radar set-ai-key")'
 if ($IncludeAiKey) {
     $p = $cfg['RADAR_LLM_PROVIDER']; if (-not $p) { $p = 'anthropic' }
     $keyName = if ($p -eq 'groq') { 'RADAR_GROQ_API_KEY' } else { 'RADAR_ANTHROPIC_API_KEY' }

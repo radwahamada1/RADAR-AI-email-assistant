@@ -27,8 +27,10 @@ param(
 
 . (Join-Path $PSScriptRoot 'common.ps1')
 $Here = $PSScriptRoot
-function Invoke-Script([string]$name, [string[]]$scriptArgs = @()) {
-    & (Join-Path $Here $name) @scriptArgs
+function Invoke-Script([string]$name, [string[]]$scriptArgs = @(), [hashtable]$named = @{}) {
+    # $scriptArgs: positional values only. Named parameters and switches go in $named
+    # (@{ Auto = $true }): a '-Auto' string in an array arrives as text, not as a switch.
+    & (Join-Path $Here $name) @scriptArgs @named
     if (-not $?) { throw "$name failed" }
 }
 function Test-ServiceInstalled { [bool](Get-Service -Name 'RadarBackend' -ErrorAction SilentlyContinue) }
@@ -85,7 +87,7 @@ function Install-Radar {
     $noService = [bool]$NoService
     Write-Host 'Installing RADAR. First run downloads about 1.5 GB (Python, Node.js, PostgreSQL, packages).' -ForegroundColor Cyan
     Invoke-Script 'setup.ps1'            # tools, database, .env (token key generated), backend, extension build
-    Invoke-Script 'configure.ps1' @('-Auto')   # no questions with .env.shared; asks only without one
+    Invoke-Script 'configure.ps1' -named @{ Auto = $true }   # no questions with .env.shared
     $mode = 'console'
     if (-not $noService) {
         Write-Step 'Background service (starts with Windows, restarts on failure)'
@@ -158,16 +160,16 @@ try {
         'status'     { Show-Status }
         'doctor'     { & (Join-Path $Here 'check.ps1'); exit $LASTEXITCODE }
         'logs'       { Show-Logs }
-        'configure'  { if ($ExtensionId) { Invoke-Script 'configure.ps1' @('-ExtensionId', $ExtensionId) } else { Invoke-Script 'configure.ps1' } }
+        'configure'  { $n = @{}; if ($ExtensionId) { $n.ExtensionId = $ExtensionId }; Invoke-Script 'configure.ps1' -named $n }
         'set-ai-key' {
-            $a = @(); if ($Provider) { $a += @('-Provider', $Provider) }; if ($FromClipboard) { $a += '-FromClipboard' }
-            Invoke-Script 'set-ai-key.ps1' $a
+            $n = @{}; if ($Provider) { $n.Provider = $Provider }; if ($FromClipboard) { $n.FromClipboard = $true }
+            Invoke-Script 'set-ai-key.ps1' -named $n
         }
         'update'     { Update-Radar }
         'uninstall'  { Uninstall-Radar }
         'share'      {
-            $a = @(); if ($IncludeAiKey) { $a += '-IncludeAiKey' }; if ($Public) { $a += '-Public' }
-            Invoke-Script 'share.ps1' $a
+            $n = @{}; if ($IncludeAiKey) { $n.IncludeAiKey = $true }; if ($Public) { $n.Public = $true }
+            Invoke-Script 'share.ps1' -named $n
         }
         { $_ -in @('help', '-h', '--help', '/?') } { Show-Help }
         default      { Write-Bad "Unknown command: $Command"; Show-Help; exit 2 }
