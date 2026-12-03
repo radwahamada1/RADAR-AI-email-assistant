@@ -1,0 +1,9 @@
+{
+  "current": "radar-clf-1.0.0-synthetic",
+  "artifacts": {
+    "radar-clf-1.0.0-synthetic": {
+      "path": "radar-clf-1.0.0-synthetic/model.json",
+      "sha256": "ac806805a556e1b05faad7040261e52c75a4e885eef000f4b7c4dfb69a882d0a"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "dataset": "synthetic-v1",
+  "generator": "radar_ml.synthetic.generate",
+  "seed": 20261126,
+  "sha256": "868bc3563fe162a11a1689a278277f5544216655830f4bc2844b1748ec3a7db1",
+  "counts": {
+    "train": 1670,
+    "validation": 925,
+    "test": 925
+  },
+  "label_counts": {
+    "train": {
+      "business": 176,
+      "customer_support": 150,
+      "events": 364,
+      "finance": 258,
+      "job_application": 230,
+      "newsletters": 150,
+      "personal": 150,
+      "promotions": 204,
+      "reminders": 188,
+      "security_account": 96,
+      "travel": 188
+    },
+    "validation": {
+      "business": 72,
+      "customer_support": 85,
+      "events": 218,
+      "finance": 191,
+      "job_application": 125,
+      "newsletters": 85,
+      "personal": 85,
+      "promotions": 138,
+      "reminders": 146,
+      "security_account": 32,
+      "travel": 146
+    },
+    "test": {
+      "business": 72,
+      "customer_support": 85,
+      "events": 218,
+      "finance": 191,
+      "job_application": 125,
+      "newsletters": 85,
+      "personal": 85,
+      "promotions": 138,
+      "reminders": 146,
+      "security_account": 32,
+      "travel": 146
+    }
+  },
+  "split_rule": "per family: last body template = test, second-to-last = validation, rest = train"
+}

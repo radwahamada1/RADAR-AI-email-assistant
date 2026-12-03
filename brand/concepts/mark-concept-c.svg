@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="RADAR mark concept C: sweep with envelope notch">
+  <!-- Concept C: classic radar sweep (bright leading radius, fading trail) and a ring whose
+       top dips into a chevron: the envelope flap. -->
+  <defs>
+    <linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="51.3" y1="29.2" x2="92.3" y2="40.2">
+      <stop offset="0" stop-color="#16C79A" stop-opacity="0"/>
+      <stop offset="1" stop-color="#16C79A" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="#0B1B2B"/>
+  <path d="M64 64 L51.35 29.23 A37 37 0 0 1 92.34 40.22 Z" fill="url(#sweep)"/>
+  <path d="M72.32 24.87 A40 40 0 1 1 55.68 24.87 L64 35 Z" fill="none" stroke="#E8EEF5" stroke-width="7" stroke-linejoin="round"/>
+  <line x1="64" y1="64" x2="92.34" y2="40.22" stroke="#16C79A" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="64" cy="64" r="7.5" fill="#E8EEF5"/>
+  <circle cx="72.21" cy="41.45" r="4.5" fill="#16C79A"/>
+</svg>

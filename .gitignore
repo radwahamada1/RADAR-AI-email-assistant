@@ -1,0 +1,48 @@
+# Secrets & local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+client_secret*.json
+token*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+
+# Node / extension
+node_modules/
+apps/extension/dist/
+apps/extension/dist-e2e/
+apps/extension/dist-e2e-prod/
+apps/extension/test-results/
+apps/extension/playwright-report/
+apps/extension/demo/dist/
+apps/extension/demo/shots/
+*.zip
+
+# ML data & artifacts (only manifests, configs and the registry index are committed)
+ml/data/**
+!ml/data/manifests/
+!ml/data/manifests/**
+ml/artifacts/**/metrics.tmp
+
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Native Windows install data (radar install): tools, database, logs, caches
+.radar/

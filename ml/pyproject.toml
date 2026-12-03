@@ -1,0 +1,24 @@
+[project]
+name = "radar-ml"
+version = "0.1.0"
+description = "RADAR email classifier: taxonomy, preprocessing, inference (shared by training and backend)"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+# Training-only dependencies are added in Phase 3; the backend never installs them.
+train = ["scikit-learn>=1.5", "numpy>=2.0"]
+
+[dependency-groups]
+dev = ["pytest>=8.3"]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/radar_ml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"

@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/*
+ * RADAR design tokens — Gmail-inspired (Google Material 3 surfaces, Gmail blue, Gmail red).
+ * Components use semantic tokens only, never raw hex values.
+ *
+ * Theme resolution: <html data-theme="light|dark"> wins (user choice, persisted); without it the
+ * OS preference decides. The token names are unchanged from Phase 5, so every component re-themes.
+ *   --radar-signal       primary action / selection (Gmail blue)
+ *   --radar-signal-soft  selected row / chip background
+ *   --radar-canvas       app background behind cards (Gmail's #f6f8fc)
+ */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --radar-bg: #ffffff;
+  --radar-canvas: #f6f8fc;
+  --radar-surface: #f1f4f9;
+  --radar-surface-2: #eaf1fb;
+  --radar-border: #dde3ea;
+  --radar-text: #1f1f1f;
+  --radar-text-muted: #5e5e5e;
+  --radar-signal: #0b57d0;
+  --radar-signal-soft: #d3e3fd;
+  --radar-on-signal: #ffffff;
+  --radar-ink: #041e49;
+  --radar-critical: #d93025;
+  --radar-high: #c5221f;
+  --radar-medium: #b06000;
+  --radar-low: #5f6368;
+  --radar-success: #188038;
+  --radar-star: #f4b400;
+  --radar-important: #f9ab00;
+  --radar-shadow: 0 1px 2px rgb(60 64 67 / 0.3), 0 1px 3px 1px rgb(60 64 67 / 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --radar-bg: #1f1f1f;
+    --radar-canvas: #131314;
+    --radar-surface: #282a2c;
+    --radar-surface-2: #333537;
+    --radar-border: #444746;
+    --radar-text: #e3e3e3;
+    --radar-text-muted: #a8abaf;
+    --radar-signal: #a8c7fa;
+    --radar-signal-soft: #0842a0;
+    --radar-on-signal: #062e6f;
+    --radar-ink: #d3e3fd;
+    --radar-critical: #f28b82;
+    --radar-high: #f6aea9;
+    --radar-medium: #fdd663;
+    --radar-low: #9aa0a6;
+    --radar-success: #81c995;
+    --radar-star: #fdd663;
+    --radar-important: #fdd663;
+    --radar-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --radar-bg: #1f1f1f;
+  --radar-canvas: #131314;
+  --radar-surface: #282a2c;
+  --radar-surface-2: #333537;
+  --radar-border: #444746;
+  --radar-text: #e3e3e3;
+  --radar-text-muted: #a8abaf;
+  --radar-signal: #a8c7fa;
+  --radar-signal-soft: #0842a0;
+  --radar-on-signal: #062e6f;
+  --radar-ink: #d3e3fd;
+  --radar-critical: #f28b82;
+  --radar-high: #f6aea9;
+  --radar-medium: #fdd663;
+  --radar-low: #9aa0a6;
+  --radar-success: #81c995;
+  --radar-star: #fdd663;
+  --radar-important: #fdd663;
+  --radar-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+}
+
+@theme inline {
+  --color-bg: var(--radar-bg);
+  --color-canvas: var(--radar-canvas);
+  --color-surface: var(--radar-surface);
+  --color-surface-2: var(--radar-surface-2);
+  --color-border: var(--radar-border);
+  --color-fg: var(--radar-text);
+  --color-muted: var(--radar-text-muted);
+  --color-signal: var(--radar-signal);
+  --color-signal-soft: var(--radar-signal-soft);
+  --color-on-signal: var(--radar-on-signal);
+  --color-ink: var(--radar-ink);
+  --color-critical: var(--radar-critical);
+  --color-high: var(--radar-high);
+  --color-medium: var(--radar-medium);
+  --color-low: var(--radar-low);
+  --color-success: var(--radar-success);
+  --color-star: var(--radar-star);
+  --color-important: var(--radar-important);
+  --font-sans: "Google Sans", "Google Sans Text", Roboto, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial,
+    sans-serif;
+  --radius-control: 999px;
+  --radius-card: 12px;
+  --shadow-card: var(--radar-shadow);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--radar-canvas);
+  color: var(--radar-text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--radar-signal);
+  outline-offset: 2px;
+}
+
+/* Native controls follow the theme (checkboxes, selects, date pickers). */
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--radar-signal);
+}
+
+select,
+input,
+textarea {
+  color: var(--radar-text);
+  background-color: var(--radar-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,12 @@
+# Check out text files with LF on every OS (Windows included), so the Dockerfile, shell-style
+# configs and .env.example behave the same everywhere. Binary files are left untouched.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.zip binary
+*.woff2 binary
+*.gif binary
+# Windows batch files need CRLF line endings for cmd.exe
+*.cmd text eol=crlf
+*.bat text eol=crlf

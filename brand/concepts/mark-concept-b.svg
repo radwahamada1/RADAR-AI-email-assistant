@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="RADAR mark concept B: closed scope with sweep-flap">
+  <!-- Concept B: closed scope ring; the sweep wedge's two radii form an envelope flap
+       meeting at the intelligent center; a blip marks the detected important email. -->
+  <defs>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#16C79A" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#16C79A" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="#0B1B2B"/>
+  <path d="M64 66 L39.37 34.48 A40 40 0 0 1 88.63 34.48 Z" fill="url(#sweep)"/>
+  <circle cx="64" cy="66" r="40" fill="none" stroke="#E8EEF5" stroke-width="7"/>
+  <path d="M39.37 34.48 L64 66 L88.63 34.48" fill="none" stroke="#E8EEF5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="66" r="7.5" fill="#16C79A"/>
+  <circle cx="72.89" cy="41.57" r="4.5" fill="#16C79A"/>
+</svg>

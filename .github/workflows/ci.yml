@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Backend + ML
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16.6-alpine
+        env:
+          POSTGRES_USER: radar
+          POSTGRES_PASSWORD: ci_only_password
+          POSTGRES_DB: radar_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U radar" --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      RADAR_TEST_DATABASE_URL: postgresql+asyncpg://radar:ci_only_password@127.0.0.1:5432/radar_test
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install uv
+        run: pip install "uv==0.11.32"
+      - name: Install dependencies (locked)
+        run: uv sync --frozen --all-packages --all-groups
+      - name: Lint
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Type check
+        working-directory: backend
+        run: uv run mypy app
+      - name: ML tests
+        working-directory: ml
+        run: uv run pytest -q
+      - name: Backend tests (unit + integration against Postgres)
+        working-directory: backend
+        run: uv run pytest -q
+      - name: Dependency audit
+        run: uv export --frozen --all-packages --no-emit-workspace --no-hashes --format requirements-txt > /tmp/req.txt && uvx pip-audit -r /tmp/req.txt --strict
+
+  extension:
+    name: Chrome extension
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/extension
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/extension/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: Production build (requires an https API origin)
+        run: VITE_RADAR_API_ORIGIN=https://api.radar.example npm run build
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end (dev + production builds loaded into Chromium)
+        run: npm run test:e2e
+      - run: npm audit --omit=dev --audit-level=high
+
+  docker:
+    name: Backend image
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -f backend/Dockerfile -t radar-backend:ci .
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.21.2 git /repo --redact --verbose

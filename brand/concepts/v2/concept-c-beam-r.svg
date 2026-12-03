@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="RADAR concept C: Beam R"><rect x="8" y="8" width="112" height="112" rx="28" fill="#0B1B2B"/><defs><linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16C79A" stop-opacity="0.15"/><stop offset="1" stop-color="#16C79A"/></linearGradient></defs>
+<path d="M54 64 L96 92 L80 104 Z" fill="url(#beam)"/>
+<g fill="none" stroke="#E8EEF5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M42 100 V28 H62 A18 18 0 0 1 62 64 H42"/></g>
+<circle cx="90" cy="100" r="7" fill="#16C79A"/></svg>

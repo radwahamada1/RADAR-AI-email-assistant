@@ -1,0 +1,3 @@
+/* The demo's Vite root is demo/, so tell Tailwind to scan the extension's sources for classes. */
+@import "../src/styles/index.css";
+@source "../src";

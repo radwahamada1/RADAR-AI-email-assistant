@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="RADAR concept A: Sector R"><rect x="8" y="8" width="112" height="112" rx="28" fill="#0B1B2B"/><g transform="translate(-3 2)">
+<path d="M46 62 L46 26 A36 36 0 0 1 82 62 Z" fill="#16C79A"/>
+<path d="M46 42 A20 20 0 0 1 66 62" fill="none" stroke="#0B1B2B" stroke-width="5"/>
+<line x1="46" y1="26" x2="46" y2="96" stroke="#E8EEF5" stroke-width="13" stroke-linecap="round"/>
+<line x1="46" y1="62" x2="80" y2="96" stroke="#E8EEF5" stroke-width="13" stroke-linecap="round"/>
+<circle cx="46" cy="62" r="9.5" fill="#E8EEF5" stroke="#0B1B2B" stroke-width="4"/>
+</g></svg>

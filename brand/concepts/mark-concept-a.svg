@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="RADAR mark concept A: sweep-flap">
+  <!-- Concept A "Sweep-Flap": a radar scope whose sweep wedge is bounded by two
+       radii that form an envelope flap (V meeting at the center point). -->
+  <defs>
+    <linearGradient id="sweep" x1="0.15" y1="0" x2="0.85" y2="0" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#16C79A" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#16C79A" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <!-- tile (Chrome icon guidance: artwork inside ~96px with padding) -->
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="#0B1B2B"/>
+  <!-- sweep wedge: center (64,72), radius 38, from 225deg to 315deg (upper-left to upper-right) -->
+  <path d="M64 72 L37.13 45.13 A38 38 0 0 1 90.87 45.13 Z" fill="url(#sweep)"/>
+  <!-- scope ring, open at the top so the flap reads as an envelope -->
+  <path d="M37.13 45.13 A38 38 0 1 0 90.87 45.13" fill="none" stroke="#E8EEF5" stroke-width="7" stroke-linecap="round"/>
+  <!-- flap radii -->
+  <path d="M37.13 45.13 L64 72 L90.87 45.13" fill="none" stroke="#E8EEF5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- intelligent center -->
+  <circle cx="64" cy="72" r="7" fill="#16C79A"/>
+  <!-- blip: the important email detected -->
+  <circle cx="77" cy="46" r="5" fill="#16C79A"/>
+</svg>

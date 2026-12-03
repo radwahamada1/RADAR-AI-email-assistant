@@ -1,0 +1,16 @@
+**/.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+.git
+.env
+.env.*
+apps
+brand
+docs
+ml/data
+ml/artifacts/*
+!ml/artifacts/registry.json
+!ml/artifacts/radar-clf-1.0.0-synthetic

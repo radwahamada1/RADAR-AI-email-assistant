@@ -1,0 +1,231 @@
+{
+  "model_version": "radar-clf-1.0.0-synthetic",
+  "dataset": {
+    "dataset": "synthetic-v1",
+    "generator": "radar_ml.synthetic.generate",
+    "seed": 20261126,
+    "sha256": "868bc3563fe162a11a1689a278277f5544216655830f4bc2844b1748ec3a7db1",
+    "counts": {
+      "train": 1670,
+      "validation": 925,
+      "test": 925
+    },
+    "label_counts": {
+      "train": {
+        "business": 176,
+        "customer_support": 150,
+        "events": 364,
+        "finance": 258,
+        "job_application": 230,
+        "newsletters": 150,
+        "personal": 150,
+        "promotions": 204,
+        "reminders": 188,
+        "security_account": 96,
+        "travel": 188
+      },
+      "validation": {
+        "business": 72,
+        "customer_support": 85,
+        "events": 218,
+        "finance": 191,
+        "job_application": 125,
+        "newsletters": 85,
+        "personal": 85,
+        "promotions": 138,
+        "reminders": 146,
+        "security_account": 32,
+        "travel": 146
+      },
+      "test": {
+        "business": 72,
+        "customer_support": 85,
+        "events": 218,
+        "finance": 191,
+        "job_application": 125,
+        "newsletters": 85,
+        "personal": 85,
+        "promotions": 138,
+        "reminders": 146,
+        "security_account": 32,
+        "travel": 146
+      }
+    },
+    "split_rule": "per family: last body template = test, second-to-last = validation, rest = train"
+  },
+  "evaluation_split": "test (held-out templates)",
+  "model": {
+    "micro_f1": 0.9182,
+    "macro_f1": 0.9184,
+    "subset_accuracy": 0.7849,
+    "hamming_loss": 0.0209,
+    "per_label": {
+      "business": {
+        "precision": 0.973,
+        "recall": 1.0,
+        "f1": 0.9863,
+        "support": 72
+      },
+      "customer_support": {
+        "precision": 1.0,
+        "recall": 0.7059,
+        "f1": 0.8276,
+        "support": 85
+      },
+      "events": {
+        "precision": 0.9316,
+        "recall": 1.0,
+        "f1": 0.9646,
+        "support": 218
+      },
+      "finance": {
+        "precision": 1.0,
+        "recall": 0.7592,
+        "f1": 0.8631,
+        "support": 191
+      },
+      "job_application": {
+        "precision": 1.0,
+        "recall": 0.648,
+        "f1": 0.7864,
+        "support": 125
+      },
+      "newsletters": {
+        "precision": 1.0,
+        "recall": 0.9882,
+        "f1": 0.9941,
+        "support": 85
+      },
+      "personal": {
+        "precision": 0.6746,
+        "recall": 1.0,
+        "f1": 0.8057,
+        "support": 85
+      },
+      "promotions": {
+        "precision": 1.0,
+        "recall": 0.971,
+        "f1": 0.9853,
+        "support": 138
+      },
+      "reminders": {
+        "precision": 0.8519,
+        "recall": 0.9452,
+        "f1": 0.8961,
+        "support": 146
+      },
+      "security_account": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 32
+      },
+      "travel": {
+        "precision": 0.9865,
+        "recall": 1.0,
+        "f1": 0.9932,
+        "support": 146
+      }
+    },
+    "micro_f1_ci95": [
+      0.9069,
+      0.9297
+    ]
+  },
+  "rules_baseline": {
+    "micro_f1": 0.7052,
+    "macro_f1": 0.7138,
+    "subset_accuracy": 0.3632,
+    "hamming_loss": 0.0807,
+    "per_label": {
+      "business": {
+        "precision": 1.0,
+        "recall": 0.4444,
+        "f1": 0.6154,
+        "support": 72
+      },
+      "customer_support": {
+        "precision": 0.1777,
+        "recall": 0.5059,
+        "f1": 0.263,
+        "support": 85
+      },
+      "events": {
+        "precision": 1.0,
+        "recall": 0.5321,
+        "f1": 0.6946,
+        "support": 218
+      },
+      "finance": {
+        "precision": 0.6431,
+        "recall": 1.0,
+        "f1": 0.7828,
+        "support": 191
+      },
+      "job_application": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 125
+      },
+      "newsletters": {
+        "precision": 0.2319,
+        "recall": 0.3765,
+        "f1": 0.287,
+        "support": 85
+      },
+      "personal": {
+        "precision": 0.6701,
+        "recall": 0.7647,
+        "f1": 0.7143,
+        "support": 85
+      },
+      "promotions": {
+        "precision": 0.8049,
+        "recall": 0.9565,
+        "f1": 0.8742,
+        "support": 138
+      },
+      "reminders": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 146
+      },
+      "security_account": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 32
+      },
+      "travel": {
+        "precision": 0.9315,
+        "recall": 0.4658,
+        "f1": 0.621,
+        "support": 146
+      }
+    }
+  },
+  "thresholds": {
+    "business": 0.2,
+    "customer_support": 0.25,
+    "events": 0.25,
+    "finance": 0.45,
+    "job_application": 0.45,
+    "newsletters": 0.25,
+    "personal": 0.1,
+    "promotions": 0.4,
+    "reminders": 0.15,
+    "security_account": 0.2,
+    "travel": 0.2
+  },
+  "parity_max_abs_diff": 4.121888608210611e-09,
+  "latency_ms": {
+    "p50": 0.11,
+    "p95": 0.158
+  },
+  "vocabulary_size": 2555,
+  "artifact_sha256": "ac806805a556e1b05faad7040261e52c75a4e885eef000f4b7c4dfb69a882d0a",
+  "artifact_bytes": 587346,
+  "real_world_evaluation": "NOT AVAILABLE: no consented real gold set yet (see ML_STRATEGY \u00a73.4)"
+}

@@ -1,0 +1,29 @@
+# uv virtual workspace root: one lockfile for all Python packages in the monorepo.
+[tool.uv.workspace]
+members = ["backend", "ml"]
+
+[tool.uv]
+# Reproducibility + supply-chain hygiene: resolve only releases published before this date.
+# Bump deliberately (and re-run the test suite) when upgrading dependencies.
+exclude-newer = "2026-11-12T00:00:00Z"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "SIM", "RUF"]
+ignore = ["S101"]  # assert is fine in tests; app code uses explicit exceptions
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "tests", "radar_ml"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S105", "S106", "S311", "E501"]
+"**/migrations/**" = ["E501"]
+# Synthetic template text and generated report strings.
+"ml/src/radar_ml/synthetic.py" = ["E501", "S311"]
+"ml/training/**" = ["E501", "RUF001"]
+"ml/tests/**" = ["E501"]
+# Date/keyword regex tables read better unwrapped; the en dash is matched on purpose ("2–3pm").
+"backend/app/services/rule_extraction.py" = ["E501", "RUF001"]

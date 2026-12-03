@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="RADAR concept B: Ring R"><rect x="8" y="8" width="112" height="112" rx="28" fill="#0B1B2B"/><g fill="none" stroke-linecap="round">
+<path d="M44 30 H56 A18 18 0 0 1 56 66 H44" stroke="#E8EEF5" stroke-width="12" stroke-linejoin="round"/>
+<path d="M78 26 A34 34 0 0 1 78 70" stroke="#16C79A" stroke-width="7"/>
+<line x1="44" y1="30" x2="44" y2="98" stroke="#E8EEF5" stroke-width="12"/>
+<line x1="58" y1="66" x2="82" y2="98" stroke="#E8EEF5" stroke-width="12"/>
+</g><circle cx="56" cy="48" r="6" fill="#16C79A"/></svg>
