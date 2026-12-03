@@ -14,7 +14,7 @@ It sorts your mail, pulls out deadlines and tasks, tracks job applications, and 
 
 [![Live demo](https://img.shields.io/badge/Live_demo-radar--email--assistant.vercel.app-16c79a?style=for-the-badge&logo=vercel&logoColor=white)](https://radar-email-assistant.vercel.app)
 &nbsp;
-[![Install on Windows](https://img.shields.io/badge/Install-one_command-0b1b2b?style=for-the-badge&logo=windows&logoColor=white)](#install-on-windows-one-command)
+[![Download for Windows](https://img.shields.io/badge/Download-for_Windows-0b1b2b?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/radwahamada1/RADAR-AI-email-assistant/releases/latest/download/RADAR.zip)
 
 ![Chrome MV3](https://img.shields.io/badge/Chrome-MV3_side_panel-4285F4?logo=googlechrome&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
@@ -27,7 +27,7 @@ It sorts your mail, pulls out deadlines and tasks, tracks job applications, and 
 [Live demo](https://radar-email-assistant.vercel.app) ·
 [Features](#features) ·
 [How it works](#how-it-works) ·
-[Install](#install-on-windows-one-command) ·
+[Install](#install-on-windows) ·
 [Privacy](#privacy-and-safety) ·
 [Docs](#documentation)
 
@@ -153,9 +153,27 @@ Details: [docs/SECURITY.md](docs/SECURITY.md)
 
 ---
 
-## Install on Windows (one command)
+## Install on Windows
 
-**You need:** Windows 10 or 11, [Git](https://git-scm.com/download/win) and Chrome 116+. Nothing else: the installer downloads its own Python, Node.js and PostgreSQL into the RADAR folder. No Docker, no admin installers.
+**You need:** Windows 10 or 11 and Chrome 116+. Nothing else: no programming, no Git, no keys. The installer brings its own Python, Node.js and PostgreSQL.
+
+<p align="center">
+  <a href="https://github.com/radwahamada1/RADAR-AI-email-assistant/releases/latest/download/RADAR.zip"><img src="https://img.shields.io/badge/Download_RADAR.zip-for_Windows-16c79a?style=for-the-badge&logo=windows&logoColor=white" alt="Download RADAR for Windows"></a>
+</p>
+
+1. **Download** `RADAR.zip` (button above), right-click it and choose **Extract All**.
+2. Open the `RADAR` folder and double-click **`Install-RADAR.cmd`**. It asks no questions. The first run downloads about 1.5 GB and takes 10 to 20 minutes.
+3. In Chrome, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose `RADAR\apps\extension\dist`.
+4. Click the RADAR icon in the toolbar, then **Connect Gmail**.
+
+> **Google shows "Google hasn't verified this app".** RADAR is waiting for Google's review. Choose **Advanced**, then **Go to RADAR**. RADAR runs on your own computer; without an AI key your emails never leave it.
+
+Email sorting and labels work right away. For summaries and the assistant, add a free AI key later with `radar set-ai-key`.
+
+<details>
+<summary><b>Developers: install from source</b></summary>
+
+<br>
 
 ```powershell
 git clone https://github.com/radwahamada1/RADAR-AI-email-assistant.git RADAR
@@ -163,15 +181,9 @@ cd RADAR
 .\radar install
 ```
 
-`radar install` sets up the tools, database and backend, builds the extension, installs a background service and checks everything. Email sorting and labels work without any AI key; add one later with `radar set-ai-key` for summaries and the assistant.
+Without a `.env.shared` file the installer asks for your own Google sign-in client (see below). `radar share -Public` builds the download above from a working setup.
 
-> **Got a RADAR zip from a friend?** Unzip it, open the `RADAR` folder and double-click **`Install-RADAR.cmd`**. It asks no questions: Google sign-in is already included. No Git needed.
-
-**Then, in Chrome:**
-
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and choose the `apps\extension\dist` folder inside RADAR.
-3. Click the RADAR icon in the toolbar, then **Connect Gmail**.
+</details>
 
 <details>
 <summary><b>Google sign-in options</b></summary>
@@ -180,7 +192,7 @@ cd RADAR
 
 Google sign-in needs an OAuth Client ID and secret. Either:
 
-- **Shared client (no questions):** the RADAR owner runs `radar share` and sends you the zip privately. Your Gmail address must be added as a test user.
+- **Shared client (no questions):** included in the `RADAR.zip` download.
 - **Your own client:** create one in Google Cloud. The installer prints the steps and the exact redirect URI:
   `https://kdagkpnjbjebbpbeigkbdmeblncbpihn.chromiumapp.org/`
 
