@@ -4,21 +4,28 @@
 # plus .env.shared with your Google sign-in client, so the installer never asks for it.
 #   -IncludeAiKey  also put your AI key in it (AI use is then billed to you; off by default)
 #
-# Values are copied from .env into the zip without being printed. Send the zip privately: it
-# contains your client secret. Never upload it to GitHub or a public page.
+#   -Public        for the public download (GitHub Release): never includes an AI key. Your Google
+#                  app must be published (not Testing) so anyone can sign in.
+#
+# Values are copied from .env into the zip without being printed. Without -Public, send the zip
+# privately. With -Public the client secret is public by design (Google treats the secret of an
+# app that runs on the user's own computer as not confidential); rotate it in Google Cloud if abused.
 # ASCII only on purpose: Windows PowerShell 5.1 reads BOM-less scripts as ANSI.
 
-param([switch]$IncludeAiKey)
+param([switch]$IncludeAiKey, [switch]$Public)
 . (Join-Path $PSScriptRoot 'common.ps1')
 
+if ($Public -and $IncludeAiKey) { throw 'An AI key is never put in a public download.' }
 $cfg = Read-DotEnv
 if (-not (Test-GoogleClient $cfg)) {
     throw 'No working Google sign-in client in .env yet: run "radar configure" first.'
 }
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'git is needed to list the project files.' }
 
+$header = if ($Public) { '# RADAR Google sign-in client for the public download, made by "radar share -Public".' }
+          else { '# RADAR shared setup, made by "radar share". Private: do not upload or post this file.' }
 $lines = @(
-    '# RADAR shared setup, made by "radar share". Private: do not upload or post this file.',
+    $header,
     "RADAR_GOOGLE_CLIENT_ID=$($cfg['RADAR_GOOGLE_CLIENT_ID'])",
     "RADAR_GOOGLE_CLIENT_SECRET=$($cfg['RADAR_GOOGLE_CLIENT_SECRET'])"
 )
@@ -63,6 +70,12 @@ try {
 Write-Ok "Made $zipPath ($count files, $([math]::Round((Get-Item $zipPath).Length / 1MB, 1)) MB)"
 Write-Ok "Google sign-in: included.  AI key: $aiNote"
 Write-Host ''
+if ($Public) {
+    Write-Host 'Public download: your Google app must be published so anyone can sign in:' -ForegroundColor Cyan
+    Write-Host '  https://console.cloud.google.com/auth/audience  >  Publish app'
+    Write-Host '  (Until Google verifies it: an "unverified app" warning, and at most 100 users.)'
+    return
+}
 Write-Host 'Before your friend signs in:' -ForegroundColor Cyan
 Write-Host "  Add their Gmail address as a test user (up to 100 people):"
 Write-Host '  https://console.cloud.google.com/auth/audience  >  Test users  >  Add users'

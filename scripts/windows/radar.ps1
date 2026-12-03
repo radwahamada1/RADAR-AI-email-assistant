@@ -9,7 +9,7 @@
 #   radar set-ai-key [-Provider groq|anthropic]
 #   radar update                 rebuild after "git pull" (dependencies, migrations, extension)
 #   radar uninstall [-DeleteData]
-#   radar share [-IncludeAiKey]  zip for a friend: installs with no questions (share.ps1)
+#   radar share [-IncludeAiKey|-Public]  zip that installs with no questions (share.ps1)
 #
 # ASCII only on purpose: Windows PowerShell 5.1 reads BOM-less scripts as ANSI.
 
@@ -21,7 +21,8 @@ param(
     [ValidateSet('', 'groq', 'anthropic')][string]$Provider = '',
     [switch]$FromClipboard,
     [string]$ExtensionId = '',
-    [switch]$IncludeAiKey
+    [switch]$IncludeAiKey,
+    [switch]$Public
 )
 
 . (Join-Path $PSScriptRoot 'common.ps1')
@@ -144,7 +145,7 @@ function Show-Help {
     Write-Host '  radar set-ai-key [-Provider groq|anthropic]'
     Write-Host '  radar update                 after git pull: rebuild and restart'
     Write-Host '  radar uninstall [-DeleteData]'
-    Write-Host '  radar share [-IncludeAiKey]  make a zip a friend installs with no questions'
+    Write-Host '  radar share [-IncludeAiKey|-Public]  zip that installs with no questions'
     Write-Host "Data folder: $RadarRoot"
 }
 
@@ -164,7 +165,10 @@ try {
         }
         'update'     { Update-Radar }
         'uninstall'  { Uninstall-Radar }
-        'share'      { if ($IncludeAiKey) { Invoke-Script 'share.ps1' @('-IncludeAiKey') } else { Invoke-Script 'share.ps1' } }
+        'share'      {
+            $a = @(); if ($IncludeAiKey) { $a += '-IncludeAiKey' }; if ($Public) { $a += '-Public' }
+            Invoke-Script 'share.ps1' $a
+        }
         { $_ -in @('help', '-h', '--help', '/?') } { Show-Help }
         default      { Write-Bad "Unknown command: $Command"; Show-Help; exit 2 }
     }
