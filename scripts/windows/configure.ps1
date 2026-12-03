@@ -4,8 +4,11 @@
 #
 # Press Enter at any prompt to keep the current value. Restart afterwards (stop.ps1, start.ps1).
 #   -ExtensionId <id>  also allow another extension ID (default: the fixed ID of dev builds)
+#   -Auto              used by "radar install": asks nothing when the Google client is already
+#                      known (a .env.shared from the RADAR owner, or an earlier configure run).
+#                      AI stays optional and can be added later with "radar set-ai-key".
 
-param([string]$ExtensionId = '')
+param([string]$ExtensionId = '', [switch]$Auto)
 . (Join-Path $PSScriptRoot 'common.ps1')
 Assert-NotSystemDrive
 if (-not (Test-Path $EnvFile)) { throw '.env not found: run setup.ps1 first.' }
@@ -32,6 +35,32 @@ if ($ExtensionId) {
 $redirectUri = "https://$id.chromiumapp.org/"
 $uris = Add-RedirectUri $redirectUri
 Write-Ok "redirect URI: $redirectUri"
+
+# --- Automatic setup: nothing to type -------------------------------------------------------
+if ($Auto) {
+    $shared = Read-SharedConfig
+    if (-not (Test-GoogleClient $cfg) -and (Test-GoogleClient $shared)) {
+        # Every value the owner shared fills an empty one here; values already set are kept.
+        foreach ($k in $shared.Keys) { if (-not $cfg[$k]) { Set-DotEnvValue $k $shared[$k] } }
+        $cfg = Read-DotEnv
+        Write-Ok 'Google sign-in ready (RADAR shared app)'
+    } elseif (Test-GoogleClient $cfg) {
+        Write-Ok 'Google sign-in ready (already set up)'
+    }
+    if (Test-GoogleClient $cfg) {
+        $p = $cfg['RADAR_LLM_PROVIDER']; if (-not $p) { $p = 'anthropic' }
+        $aiKey = if ($p -eq 'groq') { $cfg['RADAR_GROQ_API_KEY'] } else { $cfg['RADAR_ANTHROPIC_API_KEY'] }
+        if ($aiKey) {
+            Write-Ok "AI features on ($p)"
+        } else {
+            Write-Ok 'Email sorting and labels work now, no AI key needed.'
+            Write-Host '        Optional: for summaries and the assistant, add a free key later with  radar set-ai-key'
+        }
+        return
+    }
+    Write-Warn2 'No Google sign-in client found yet, so a few questions follow.'
+    Write-Host '        (Got RADAR from a friend? Ask them for the zip made by "radar share" instead.)'
+}
 
 # Google OAuth client: a shared tester client (the RADAR owner sends the two values privately
 # and adds your Gmail address as a test user) or your own client in Google Cloud.

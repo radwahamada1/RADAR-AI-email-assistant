@@ -9,6 +9,7 @@
 #   radar set-ai-key [-Provider groq|anthropic]
 #   radar update                 rebuild after "git pull" (dependencies, migrations, extension)
 #   radar uninstall [-DeleteData]
+#   radar share [-IncludeAiKey]  zip for a friend: installs with no questions (share.ps1)
 #
 # ASCII only on purpose: Windows PowerShell 5.1 reads BOM-less scripts as ANSI.
 
@@ -19,7 +20,8 @@ param(
     [switch]$DeleteData,
     [ValidateSet('', 'groq', 'anthropic')][string]$Provider = '',
     [switch]$FromClipboard,
-    [string]$ExtensionId = ''
+    [string]$ExtensionId = '',
+    [switch]$IncludeAiKey
 )
 
 . (Join-Path $PSScriptRoot 'common.ps1')
@@ -82,7 +84,7 @@ function Install-Radar {
     $noService = [bool]$NoService
     Write-Host 'Installing RADAR. First run downloads about 1.5 GB (Python, Node.js, PostgreSQL, packages).' -ForegroundColor Cyan
     Invoke-Script 'setup.ps1'            # tools, database, .env (token key generated), backend, extension build
-    Invoke-Script 'configure.ps1'        # Google client (shared tester or your own), optional AI key
+    Invoke-Script 'configure.ps1' @('-Auto')   # no questions with .env.shared; asks only without one
     $mode = 'console'
     if (-not $noService) {
         Write-Step 'Background service (starts with Windows, restarts on failure)'
@@ -142,6 +144,7 @@ function Show-Help {
     Write-Host '  radar set-ai-key [-Provider groq|anthropic]'
     Write-Host '  radar update                 after git pull: rebuild and restart'
     Write-Host '  radar uninstall [-DeleteData]'
+    Write-Host '  radar share [-IncludeAiKey]  make a zip a friend installs with no questions'
     Write-Host "Data folder: $RadarRoot"
 }
 
@@ -161,6 +164,7 @@ try {
         }
         'update'     { Update-Radar }
         'uninstall'  { Uninstall-Radar }
+        'share'      { if ($IncludeAiKey) { Invoke-Script 'share.ps1' @('-IncludeAiKey') } else { Invoke-Script 'share.ps1' } }
         { $_ -in @('help', '-h', '--help', '/?') } { Show-Help }
         default      { Write-Bad "Unknown command: $Command"; Show-Help; exit 2 }
     }

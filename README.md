@@ -163,7 +163,9 @@ cd RADAR
 .\radar install
 ```
 
-`radar install` sets up the tools, database and backend, builds the extension, asks once for your Google sign-in client (and an optional AI key), installs a background service and checks everything.
+`radar install` sets up the tools, database and backend, builds the extension, installs a background service and checks everything. Email sorting and labels work without any AI key; add one later with `radar set-ai-key` for summaries and the assistant.
+
+> **Got a RADAR zip from a friend?** Unzip it, open the `RADAR` folder and double-click **`Install-RADAR.cmd`**. It asks no questions: Google sign-in is already included. No Git needed.
 
 **Then, in Chrome:**
 
@@ -176,9 +178,9 @@ cd RADAR
 
 <br>
 
-The installer asks for an OAuth Client ID and secret. Either:
+Google sign-in needs an OAuth Client ID and secret. Either:
 
-- **Shared tester client:** ask the RADAR owner for it (sent privately). Your Gmail address must be added as a test user.
+- **Shared client (no questions):** the RADAR owner runs `radar share` and sends you the zip privately. Your Gmail address must be added as a test user.
 - **Your own client:** create one in Google Cloud. The installer prints the steps and the exact redirect URI:
   `https://kdagkpnjbjebbpbeigkbdmeblncbpihn.chromiumapp.org/`
 
@@ -187,7 +189,7 @@ Every development build has this same extension ID, so the redirect URI never ch
 </details>
 
 <details>
-<summary><b>⌨Everyday commands</b></summary>
+<summary><b>Everyday commands</b></summary>
 
 <br>
 
@@ -201,6 +203,7 @@ Every development build has this same extension ID, so the redirect URI never ch
 | `radar set-ai-key` | Add or change the AI key (Groq or Anthropic) |
 | `radar update` | Rebuild and restart after `git pull` |
 | `radar uninstall [-DeleteData]` | Remove the service (and optionally all data) |
+| `radar share` | Make a zip a friend installs with no questions (send it privately) |
 
 </details>
 

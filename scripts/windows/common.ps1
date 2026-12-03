@@ -119,10 +119,10 @@ function Get-File([string]$url, [string]$file, [string]$sha256 = '') {
 
 # --- .env -----------------------------------------------------------------------------------
 
-function Read-DotEnv {
+function Read-DotEnv([string]$Path = $EnvFile) {
     $values = @{}
-    if (-not (Test-Path $EnvFile)) { return $values }
-    foreach ($line in Get-Content -Path $EnvFile -Encoding UTF8) {
+    if (-not (Test-Path $Path)) { return $values }
+    foreach ($line in Get-Content -Path $Path -Encoding UTF8) {
         $t = $line.Trim()
         if (-not $t -or $t.StartsWith('#')) { continue }
         $i = $t.IndexOf('=')
@@ -154,6 +154,27 @@ function Set-DotEnvValue([string]$key, [string]$value) {
     if (-not $found) { $lines += "$key=$value" }
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
     [IO.File]::WriteAllText($EnvFile, (($lines -join "`r`n") + "`r`n"), $utf8NoBom)
+}
+
+# .env.shared: the Google sign-in client (and, only if the owner chose to, an AI key) that the
+# RADAR owner puts in the zip made by "radar share". It is git-ignored (.env.*) and never pushed.
+$SharedEnvFile = Join-Path $RepoRoot '.env.shared'
+$SharedKeys = @('RADAR_GOOGLE_CLIENT_ID', 'RADAR_GOOGLE_CLIENT_SECRET', 'RADAR_LLM_PROVIDER',
+    'RADAR_GROQ_API_KEY', 'RADAR_GROQ_MODEL', 'RADAR_ANTHROPIC_API_KEY')
+$ClientIdPattern = '^[0-9A-Za-z\-]+\.apps\.googleusercontent\.com$'
+$ClientSecretPattern = '^GOCSPX-[0-9A-Za-z_\-]{20,}$'
+
+function Read-SharedConfig {
+    # Only the known keys are taken from the file; anything else in it is ignored.
+    $all = Read-DotEnv $SharedEnvFile
+    $values = @{}
+    foreach ($k in $SharedKeys) { if ($all[$k]) { $values[$k] = $all[$k] } }
+    return $values
+}
+
+function Test-GoogleClient([hashtable]$values) {
+    return ($values['RADAR_GOOGLE_CLIENT_ID'] -match $ClientIdPattern) -and
+        ($values['RADAR_GOOGLE_CLIENT_SECRET'] -match $ClientSecretPattern)
 }
 
 function Get-DevExtensionId {
